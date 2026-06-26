@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Assessment – Engineer Nadeim</title>
+<meta name="author" content="Engineer Nadeim — 01061782782">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4ff;--purple:#6c3fc5;--pink:#fd79a8;--teal:#00cec9;--yellow:#ffd93d;--green:#00b894;--red:#ff4757;--blue:#0984e3;--orange:#e17055;--gold:#fdcb6e;--text:#2d3436;--main:#e17055;--shadow:0 8px 32px rgba(225,112,85,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--purple);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--teal);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--blue);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--green);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#e17055 0%,#6c3fc5 40%,#0984e3 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(225,112,85,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.38rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+/* NAME */
+.name-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.name-card{background:white;border-radius:28px;padding:40px 28px;box-shadow:var(--shadow);max-width:440px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.name-emoji{font-size:3.5rem;margin-bottom:10px;}
+.name-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.5rem;margin-bottom:8px;}
+.name-sub{color:#636e72;font-size:0.88rem;margin-bottom:16px;font-weight:700;line-height:1.6;}
+.unit-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px;}
+.ub{font-family:'Fredoka One',cursive;font-size:0.74rem;padding:5px 10px;border-radius:50px;color:white;}
+.name-input{width:100%;padding:14px 18px;border:3px solid #dfe6e9;border-radius:16px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:14px;}
+.name-input:focus{border-color:var(--main);}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--purple));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(225,112,85,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+/* QUIZ */
+.quiz-screen{padding:14px;max-width:720px;margin:0 auto;}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.q-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.85rem;}
+.timer-badge{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.85rem;background:#fff3e6;padding:5px 11px;border-radius:50px;}
+.streak-badge{font-family:'Fredoka One',cursive;color:var(--red);font-size:0.85rem;background:#fff0f0;padding:5px 11px;border-radius:50px;}
+.points-badge{font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.85rem;background:#e0fffa;padding:5px 11px;border-radius:50px;}
+.progress-bar-wrap{width:100%;height:10px;background:#ffe8df;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--purple));border-radius:10px;transition:width .5s ease;}
+.q-card{background:white;border-radius:22px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.8rem;color:var(--pink);margin-bottom:5px;}
+.badge-row{margin-bottom:8px;}
+.source-tag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:0.7rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.source-tag.exam{background:#fff0f0;color:var(--red);border:1px solid #ffb8bf;}
+.source-tag.assess{background:#fff4ee;color:var(--main);border:1px solid #ffc9b0;}
+.source-tag.extra{background:#e8f4ff;color:var(--blue);border:1px solid #a9d4ff;}
+.topic-badge{display:inline-block;padding:4px 11px;border-radius:50px;font-size:0.72rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.lesson-tag{display:inline-block;padding:3px 9px;border-radius:50px;font-size:0.68rem;font-weight:800;margin-right:4px;margin-bottom:5px;background:#f0f0f0;color:#636e72;}
+.q-text{font-family:'Fredoka One',cursive;font-size:0.99rem;color:var(--text);margin-bottom:10px;line-height:1.58;white-space:pre-line;}
+.q-ar{direction:rtl;text-align:right;font-size:0.87rem;color:#636e72;font-weight:700;margin-bottom:12px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-btn{background:#fff8f5;border:3px solid #ffc9b0;border-radius:14px;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.93rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;}
+.option-btn:hover:not(:disabled){background:#ffe8df;border-color:var(--main);transform:translateY(-2px);}
+.option-btn.correct{background:#d4fce6;border-color:var(--green);color:#00875a;}
+.option-btn.wrong{background:#ffe0e6;border-color:var(--red);color:var(--red);}
+.option-btn:disabled{cursor:default;}
+.action-row{display:flex;justify-content:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.hint-btn{background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(255,154,0,.35);display:flex;align-items:center;gap:5px;transition:transform .15s;}
+.hint-btn:hover{transform:scale(1.04);}
+.scratch-btn{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.steps-box{background:linear-gradient(135deg,#fff4ee,#ffe8df);border:2px solid var(--main);border-radius:13px;padding:12px 15px;margin-bottom:11px;display:none;animation:slideDown .3s ease;}
+.steps-box .steps-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.9rem;margin-bottom:7px;}
+.steps-box ol{margin-left:16px;font-size:0.83rem;color:#7d3a00;font-weight:700;line-height:1.75;}
+.steps-box .ar{font-size:0.83rem;color:#7d3a00;font-weight:700;margin-top:5px;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.scratchpad-box{background:#fafafa;border:2px dashed #b2bec3;border-radius:13px;padding:9px;margin-bottom:11px;display:none;}
+.scratchpad-title{font-family:'Fredoka One',cursive;font-size:0.8rem;color:#636e72;margin-bottom:5px;}
+#scratchCanvas{width:100%;height:175px;background:white;border-radius:9px;touch-action:none;display:block;border:1px solid #dfe6e9;cursor:crosshair;}
+.btn-clear-scratch{margin-top:7px;background:#ffe8df;color:var(--main);border:none;padding:6px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;}
+.feedback-box{border-radius:13px;padding:11px 14px;margin-top:11px;font-weight:700;font-size:0.9rem;display:none;animation:slideDown .3s ease;}
+.feedback-box.correct{background:#d4fce6;color:#00875a;border:2px solid var(--green);}
+.feedback-box.wrong{background:#ffe0e6;color:var(--red);border:2px solid var(--red);}
+.btn-next{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,206,201,.35);transition:transform .15s;margin-top:11px;display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+/* RESULTS */
+.result-screen{padding:18px;max-width:720px;margin:0 auto;}
+.result-card{background:white;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:3.8rem;margin-bottom:7px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--main);margin-bottom:5px;}
+.result-name{font-size:0.95rem;color:#636e72;font-weight:700;margin-bottom:18px;}
+.score-circle{width:135px;height:135px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--purple));display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(225,112,85,.35);}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;line-height:1;}
+.score-label{font-size:0.7rem;color:rgba(255,255,255,.85);font-weight:700;}
+.stats-row{display:flex;justify-content:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.stat-box{border-radius:14px;padding:12px 18px;min-width:85px;text-align:center;}
+.stat-box.s-correct{background:#d4fce6;border:2px solid var(--green);}
+.stat-box.s-wrong{background:#ffe0e6;border:2px solid var(--red);}
+.stat-box.s-time{background:#fff3e6;border:2px solid var(--orange);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+.stat-box.s-correct .stat-num{color:#00875a;}
+.stat-box.s-wrong .stat-num{color:var(--red);}
+.stat-box.s-time .stat-num{color:var(--orange);}
+.stat-lbl{font-size:0.76rem;font-weight:700;color:#636e72;margin-top:2px;}
+/* lesson breakdown */
+.lesson-breakdown{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--purple);}
+.lb-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:1.1rem;margin-bottom:12px;}
+.lb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.85rem;font-weight:700;}
+.lb-row:last-of-type{border-bottom:none;}
+.lb-bar-wrap{flex:1;height:8px;background:#f0f0f0;border-radius:10px;margin:0 10px;}
+.lb-bar{height:100%;border-radius:10px;transition:width .6s ease;}
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:5px;}
+.badge-chip{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--orange));color:white;padding:7px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.8rem;box-shadow:0 4px 12px rgba(225,112,85,.3);animation:pop .4s ease forwards;}
+.report-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--main);}
+.report-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.1rem;margin-bottom:12px;}
+.report-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.86rem;font-weight:700;color:var(--text);}
+.report-row:last-of-type{border-bottom:none;}
+.report-row span:last-child{color:var(--main);}
+.report-suggestion{background:#fff4ee;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#7d3a00;}
+.corrections-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--red);}
+.corrections-title{font-family:'Fredoka One',cursive;color:var(--red);font-size:1.1rem;margin-bottom:12px;}
+.correction-item{background:#fff8f9;border-radius:13px;padding:11px 13px;margin-bottom:9px;border:1px solid #ffd6dc;}
+.corr-q{font-weight:700;color:var(--text);font-size:0.85rem;margin-bottom:5px;white-space:pre-line;}
+.corr-your{color:var(--red);font-size:0.82rem;}
+.corr-right{color:var(--green);font-weight:800;font-size:0.85rem;margin-top:3px;}
+.corr-lesson{color:#636e72;font-size:0.76rem;margin-top:2px;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;padding:15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .15s;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;}
+.btn-whatsapp:hover{transform:translateY(-2px);}
+.btn-retry-wrong{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(9,132,227,.3);margin-bottom:11px;transition:transform .15s;}
+.btn-retry-wrong:hover{transform:translateY(-2px);}
+.btn-retry-wrong.disabled{opacity:.5;cursor:default;}
+.btn-retry{background:linear-gradient(135deg,var(--orange),var(--gold));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(225,112,85,.35);transition:transform .15s;}
+.btn-retry:hover{transform:translateY(-2px);}
+@keyframes pop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+.star-anim{display:inline-block;animation:pop .4s ease forwards;}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+<div class="header">
+  <div class="brand">⭐ ENGINEER NADEIM ⭐</div>
+  <div class="brand-phone">📞 01061782782</div>
+  <div class="header-title">📋 Unit 2 Assessment — Addition &amp; Subtraction</div>
+  <div class="header-sub">Grade 4 — Covering All 5 Lessons — مراجعة الوحدة الثانية كاملة</div>
+</div>
+
+<!-- NAME -->
+<div id="nameScreen" class="screen active">
+  <div class="name-screen">
+    <div class="name-card">
+      <div class="name-emoji">🏆</div>
+      <div class="name-title">Unit 2 Final Assessment!</div>
+      <div class="name-sub">مراجعة شاملة لكل دروس الوحدة الثانية — 20 سؤال!</div>
+      <div class="unit-badges">
+        <span class="ub" style="background:#00b894">L1 Properties</span>
+        <span class="ub" style="background:#0984e3">L2 Addition</span>
+        <span class="ub" style="background:#e17055">L3 Subtraction</span>
+        <span class="ub" style="background:#6c3fc5">L4 Bar Models</span>
+        <span class="ub" style="background:#fd79a8">L5 Multistep</span>
+      </div>
+      <input type="text" class="name-input" id="studentName" placeholder="Your name here..." maxlength="40"/>
+      <button class="btn-start" onclick="_smq()">🚀 Start the Assessment!</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-screen">
+    <div class="quiz-top">
+      <div class="q-counter">Q<span id="qNum">1</span>/<span id="qTotal">20</span></div>
+      <div class="timer-badge">⏱️ <span id="qTimer">0</span>s</div>
+      <div class="streak-badge">🔥 <span id="streakLive">0</span></div>
+      <div class="points-badge">⭐ <span id="pointsLive">0</span> pts</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="qNumLabel">Q1</div>
+      <div id="badgeRow" class="badge-row"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="action-row">
+        <button class="hint-btn" onclick="_sh()">📝 How to Solve</button>
+        <button class="hint-btn scratch-btn" onclick="_ts()">✏️ Scratchpad</button>
+      </div>
+      <div class="steps-box" id="stepsBox"></div>
+      <div class="scratchpad-box" id="scratchpadBox">
+        <div class="scratchpad-title">✏️ Work it out here:</div>
+        <canvas id="scratchCanvas"></canvas>
+        <button class="btn-clear-scratch" onclick="_cs()">🧹 Clear</button>
+      </div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="_nq()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="resultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Amazing!</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="score-circle"><div class="score-num" id="scoreNum">0</div><div class="score-label" id="scoreLabel">OUT OF 20</div></div>
+      <div class="stats-row">
+        <div class="stat-box s-correct"><div class="stat-num" id="statCorrect">0</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box s-wrong"><div class="stat-num" id="statWrong">0</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box s-time"><div class="stat-num" id="statAvgTime">0s</div><div class="stat-lbl">⏱️ Avg</div></div>
+      </div>
+      <div id="starRow" style="font-size:1.9rem;margin-bottom:9px;"></div>
+      <div class="badges-row" id="badgesRow"></div>
+      <div id="gradeMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-top:7px;"></div>
+    </div>
+    <div class="lesson-breakdown">
+      <div class="lb-title">📊 Performance by Lesson</div>
+      <div id="lessonBreakdown"></div>
+    </div>
+    <div class="report-card">
+      <div class="report-title">📋 Final Report</div>
+      <div class="report-row"><span>🎯 Accuracy</span><span id="repAccuracy">0%</span></div>
+      <div class="report-row"><span>⚡ Speed</span><span id="repSpeed">—</span></div>
+      <div class="report-row"><span>💪 Strongest</span><span id="repStrong">—</span></div>
+      <div class="report-row"><span>📌 Needs Review</span><span id="repWeak">—</span></div>
+      <div class="report-suggestion" id="repSuggestion"></div>
+    </div>
+    <div class="corrections-card" id="correctionsCard" style="display:none">
+      <div class="corrections-title">📝 Corrections — تعلّم من أخطائك!</div>
+      <div id="correctionsList"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryWrong" onclick="_rw()">🔁 Retry Wrong Questions Only</button>
+    <a id="waLink" class="btn-whatsapp" href="#" target="_blank">📲 Send Result to Engineer Nadeim</a>
+    <button class="btn-retry" onclick="_rq()">🔄 Retry Full Assessment!</button>
+  </div>
+</div>
+<div id="retryResultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="retryEmoji">🔁</div>
+      <div class="result-title">Retry Complete!</div>
+      <div class="result-name" id="retryName"></div>
+      <div class="score-circle"><div class="score-num" id="retryScoreNum">0</div><div class="score-label" id="retryScoreLabel">FIXED</div></div>
+      <div id="retryMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-bottom:9px;"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryAgain" onclick="_ra()" style="display:none">🔁 Retry Still-Wrong</button>
+    <button class="btn-retry" onclick="_ss('resultScreen')">⬅️ Back to Report</button>
+  </div>
+</div>
+
+<script>
+// © Engineer Nadeim — 01061782782
+(function(){
+'use strict';
+setTimeout(function(){
+  const _chk=setInterval(function(){
+    const _b=document.querySelector('.brand');
+    if(!_b||_b.textContent.trim()!=='⭐ ENGINEER NADEIM ⭐'){
+      document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:40px;color:red;font-size:1.2rem">⛔ هذا الملف محمي ولا يمكن تعديله.<br>This file is protected.</div>';
+      clearInterval(_chk);
+    }
+  },3000);
+},1500);
+
+const _LC={
+  'L1':['#00b894','L1 Properties'],
+  'L2':['#0984e3','L2 Addition'],
+  'L3':['#e17055','L3 Subtraction'],
+  'L4':['#6c3fc5','L4 Bar Models'],
+  'L5':['#fd79a8','L5 Multistep']
+};
+
+const _Q=Object.freeze([
+// ── L1: Properties ──
+Object.freeze({src:'assess',tag:'Souhag 24',lesson:'L1',sec:'Properties',
+q:"38 + 76 = 76 + 38 is ___ property.",
+qa:"38 + 76 = 76 + 38 هي خاصية ___",
+o:["A. associative","B. commutative","C. additive identity","D. distributive"],c:1,
+s:["The order of numbers changed: 38+76 → 76+38","This is the Commutative Property","Answer: B ✅"],
+sa:"تغيّر الترتيب → خاصية التبديل (الإبدال) ✅"}),
+
+Object.freeze({src:'assess',tag:'Alex. - Agamy 24',lesson:'L1',sec:'Properties',
+q:"5,588 + 0 = 5,588 is using ___ property.",
+qa:"5,588 + 0 = 5,588 تستخدم خاصية ___",
+o:["A. additive identity","B. commutative","C. distributive","D. associative"],c:0,
+s:["Adding zero to any number gives the same number","This is the Additive Identity Property","Answer: A ✅"],
+sa:"جمع الصفر يعطي نفس العدد → خاصية الحياد الجمعي ✅"}),
+
+Object.freeze({src:'assess',lesson:'L1',sec:'Properties',
+q:"[112 + 38] + 77 = 112 + [___ + 77]",
+qa:"[112 + 38] + 77 = 112 + [___ + 77]",
+o:["A. 38","B. 77","C. 115","D. 150"],c:0,
+s:["Associative property: (a+b)+c = a+(b+c)","[112+38]+77 = 112+[38+77]","Missing = 38","Answer: A ✅"],
+sa:"خاصية التجميع: الناقص = 38 ✅"}),
+
+Object.freeze({src:'assess',tag:'El-Monofia - Sadat City 23',lesson:'L1',sec:'Properties',
+q:"13 + 7 = 7 + 13 represents ___ property.",
+qa:"13 + 7 = 7 + 13 تمثّل خاصية ___",
+o:["A. commutative","B. associative","C. additive identity","D. distributive"],c:0,
+s:["Order changed: 13+7 → 7+13","This is the Commutative Property","Answer: A ✅"],
+sa:"تغيّر الترتيب → خاصية التبديل ✅"}),
+
+// ── L2: Addition ──
+Object.freeze({src:'assess',tag:'Cairo - Heliopolis 23',lesson:'L2',sec:'Exact Sum',
+q:"91,024 + 32,549 = ___",
+qa:"91,024 + 32,549 = ___",
+o:["A. 123,563","B. 123,673","C. 122,563","D. 123,573"],c:3,
+s:["Ones: 4+9=13→write 3,carry 1","Tens: 1+2+4=7","Hundreds: 0+5=5","Thousands: 1+2=3","T-thousands: 9+3=12→write 2,carry 1","H-thousands: 1","91,024+32,549=123,573","Answer: D ✅"],
+sa:"91,024+32,549=123,573 ✅"}),
+
+Object.freeze({src:'assess',tag:'Beni Suef 24 / Port Said 24 / Cairo Maths 23',lesson:'L2',sec:'Word Problems',
+q:"A bridge of ants has 692 ants and another bridge has 165 ants.\nHow many ants are there in both bridges?",
+qa:"جسر نمل من 692 نملة وجسر آخر من 165 نملة. الإجمالي = ___",
+o:["A. 527","B. 847","C. 857","D. 867"],c:2,
+s:["692 + 165","Ones: 2+5=7","Tens: 9+6=15→write 5,carry 1","Hundreds: 1+6+1=8","692+165=857","Answer: C ✅"],
+sa:"692+165=857 نملة ✅"}),
+
+Object.freeze({src:'assess',tag:'Aswan - Noba 23',lesson:'L2',sec:'Bar Model + Sum',
+q:"From the bar model:\nWhole = w | Part = 6,203 | Part = 3,246\nThe value of w = ___",
+qa:"الكل=w | جزء=6,203 | جزء=3,246\nقيمة w = ___",
+o:["A. 2,957","B. 9,449","C. 3,043","D. 3,000"],c:1,
+s:["w = 6,203 + 3,246 = 9,449","Add to find the whole","Answer: B ✅"],
+sa:"w = 6,203 + 3,246 = 9,449 ✅"}),
+
+Object.freeze({src:'assess',lesson:'L2',sec:'Estimation',
+q:"38,828 + 52,309 = 91,137.\nWhich estimate could Joudy use to check reasonableness?",
+qa:"أيّ تقدير يمكن استخدامه للتحقق من معقولية 38,828 + 52,309 = 91,137؟",
+o:["A. 30,000+50,000=80,000","B. 30,000+60,000=90,000","C. 40,000+50,000=90,000","D. 40,000+60,000=100,000"],c:2,
+s:["Round to nearest 10,000: 38,828→40,000, 52,309→50,000","40,000+50,000=90,000","91,137 is close to 90,000 → reasonable","Answer: C ✅"],
+sa:"38,828≈40,000 | 52,309≈50,000 → 90,000 → معقول ✅"}),
+
+// ── L3: Subtraction ──
+Object.freeze({src:'assess',tag:'Cairo - Maths Inspection 23',lesson:'L3',sec:'Exact Difference',
+q:"613 − 247 = ___",
+qa:"613 − 247 = ___",
+o:["A. 567","B. 343","C. 366","D. 807"],c:2,
+s:["Ones: 3<7→regroup: 13−7=6","Tens: 0<4→regroup: 10−4=6","Hundreds: 5−2=3","613−247=366","Answer: C ✅"],
+sa:"613−247=366 ✅"}),
+
+Object.freeze({src:'assess',lesson:'L3',sec:'Exact Difference',
+q:"7,000 − 350 = ___",
+qa:"7,000 − 350 = ___",
+o:["A. 6,550","B. 6,650","C. 6,750","D. 7,350"],c:1,
+s:["7,000 − 350","Borrow chain from thousands: 7,000=6,999+1","Ones: 0−0=0","Tens: 10−5=5","Hundreds: 9−3=6","Thousands: 6","7,000−350=6,650","Answer: B ✅"],
+sa:"7,000−350=6,650 ✅"}),
+
+Object.freeze({src:'assess',tag:'El-Beheira 24',lesson:'L5',sec:'Multistep',
+q:"Mohamed bought a laptop for 7,250 L.E. and a mobile for 4,750 L.E.\nIf he had 15,000 L.E., how much money is left?",
+qa:"محمد: لاب توب 7,250 + موبايل 4,750. عنده 15,000. كم تبقى؟",
+o:["A. 2,000","B. 3,000","C. 3,500","D. 4,000"],c:1,
+s:["Hidden Q: Total spent = 7,250+4,750 = 12,000","Left = 15,000 − 12,000 = 3,000","Answer: B ✅"],
+sa:"المصروف: 12,000 | المتبقي: 15,000−12,000=3,000 ✅"}),
+
+// ── L4: Bar Models ──
+Object.freeze({src:'assess',tag:'El-Monofia 24',lesson:'L4',sec:'Bar Model',
+q:"In the bar model:\nWhole = 500 | Part = C | Part = 200\nThe value of C = ___",
+qa:"الكل=500 | جزء=C | جزء=200\nقيمة C = ___",
+o:["A. 700","B. 300","C. 520","D. 800"],c:1,
+s:["C = 500 − 200 = 300","Subtract to find a part","Answer: B ✅"],
+sa:"C = 500 − 200 = 300 ✅"}),
+
+Object.freeze({src:'assess',tag:'Cairo 24',lesson:'L4',sec:'Solve Equation',
+q:"If Y + 300 = 321, then Y = ___",
+qa:"إذا Y + 300 = 321 فإن Y = ___",
+o:["A. 321","B. 300","C. 31","D. 21"],c:3,
+s:["Y + 300 = 321","Y = 321 − 300 = 21","Answer: D ✅"],
+sa:"Y = 321 − 300 = 21 ✅"}),
+
+Object.freeze({src:'assess',tag:'El-Monofia - Quesna 23',lesson:'L4',sec:'Solve Equation',
+q:"If x − 180 = 256, then x = ___",
+qa:"إذا x − 180 = 256 فإن x = ___",
+o:["A. 76","B. 436","C. 176","D. 406"],c:1,
+s:["x − 180 = 256","x = 256 + 180 = 436","Answer: B ✅"],
+sa:"x = 256 + 180 = 436 ✅"}),
+
+Object.freeze({src:'assess',tag:'Luxor 24',lesson:'L4',sec:'Bar Model',
+q:"In the bar model:\nWhole = 1,000 | Part = A | Part = 325\nThe value of A = ___",
+qa:"الكل=1,000 | جزء=A | جزء=325\nقيمة A = ___",
+o:["A. 1,325","B. 575","C. 675","D. 625"],c:2,
+s:["A = 1,000 − 325 = 675","Answer: C ✅"],
+sa:"A = 1,000 − 325 = 675 ✅"}),
+
+Object.freeze({src:'assess',lesson:'L4',sec:'Solve Equation',
+q:"If n − 34 = 29, then n = ___",
+qa:"إذا n − 34 = 29 فإن n = ___",
+o:["A. 5","B. 63","C. 53","D. 43"],c:1,
+s:["n − 34 = 29","n = 29 + 34 = 63","Answer: B ✅"],
+sa:"n = 29 + 34 = 63 ✅"}),
+
+// ── L5: Multistep ──
+Object.freeze({src:'assess',lesson:'L5',sec:'Multistep',
+q:"Two ant colonies have 33,585 ants.\nIf colony A has 17,990 ants,\nhow many ants are in colony B?",
+qa:"مستعمرتان فيهما 33,585 نملة. المستعمرة أ: 17,990. كم في المستعمرة ب؟",
+o:["A. 51,575","B. 15,595","C. 15,695","D. 16,595"],c:1,
+s:["Colony B = Total − Colony A","B = 33,585 − 17,990 = 15,595","Answer: B ✅"],
+sa:"ب = 33,585 − 17,990 = 15,595 ✅"}),
+
+Object.freeze({src:'assess',lesson:'L5',sec:'Multistep',
+q:"Nader made 18 pieces of falafel.\nHe ate 6 pieces and his brother ate 5 pieces.\nHow many pieces are left?",
+qa:"نادر عمل 18 فلافلة. أكل 6 وأخوه أكل 5. كم تبقى؟",
+o:["A. 5","B. 7","C. 8","D. 9"],c:1,
+s:["Hidden Q: Total eaten = 6 + 5 = 11","Left = 18 − 11 = 7","Answer: B ✅"],
+sa:"المأكول: 6+5=11 | المتبقي: 18−11=7 ✅"}),
+
+Object.freeze({src:'assess',tag:'Assessment book',lesson:'L2',sec:'Exact Sum',
+q:"3,508 + 3,692 = ___",
+qa:"3,508 + 3,692 = ___",
+o:["A. 61,190","B. 184","C. 7,190","D. 7,200"],c:3,
+s:["Ones: 8+2=10→write 0,carry 1","Tens: 1+0+9=10→write 0,carry 1","Hundreds: 1+5+6=12→write 2,carry 1","Thousands: 1+3+3=7","3,508+3,692=7,200","Answer: D ✅"],
+sa:"3,508+3,692=7,200 ✅"}),
+
+Object.freeze({src:'assess',tag:'Assessment — Rana',lesson:'L5',sec:'Multistep',
+q:"Rana had 251,750 pounds. She bought a mobile for 5,555 pounds\nand a car for 125,780 pounds.\nHow much money is left with Rana?",
+qa:"رنا عندها 251,750. اشترت موبايل بـ5,555 وعربية بـ125,780. كم تبقى معها؟",
+o:["A. 131,335","B. 120,415","C. 125,970","D. 246,195"],c:1,
+s:["Hidden Q: Total spent = 5,555+125,780 = 131,335","Left = 251,750 − 131,335 = 120,415","Answer: B ✅"],
+sa:"المصروف: 131,335 | المتبقي: 251,750−131,335=120,415 ✅"}),
+
+Object.freeze({src:'assess',tag:'Assessment — Bakery',lesson:'L3',sec:'Word Problems',
+q:"A bakery sold 7,120 zalabya in one day.\n1,269 were sold in the morning and 2,658 in the afternoon.\nHow many were sold during the rest of the day?",
+qa:"مخبز باع 7,120 زلابية. 1,269 صباحاً و2,658 بعد الظهر. كم بيع في الوقت المتبقي؟",
+o:["A. 3,193","B. 3,193","C. 4,193","D. 2,193"],c:0,
+s:["Hidden Q: Morning + Afternoon = 1,269+2,658 = 3,927","Rest of day = 7,120 − 3,927 = 3,193","Answer: A ✅"],
+sa:"الصباح+بعد الظهر=3,927 | الباقي=7,120−3,927=3,193 ✅"})
+]);
+
+let _n='',_cq=0,_sc=0,_ua=[],_ti=null,_qs=0,_st=0,_ms=0,_pts=0,_mode='n',_qq=[],_ra2=[],_lsw=[],_sCtx=null,_dr=false;
+const _lessons=['L1','L2','L3','L4','L5'];
+const _lnames={'L1':'Properties','L2':'Addition','L3':'Subtraction','L4':'Bar Models','L5':'Multistep'};
+const _lcolors={'L1':'#00b894','L2':'#0984e3','L3':'#e17055','L4':'#6c3fc5','L5':'#fd79a8'};
+
+function _ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function _pt(f,t){try{const c=new(window.AudioContext||window.webkitAudioContext)();let x=c.currentTime;f.forEach((v,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=v;g.gain.setValueAtTime(0.18,x+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,x+i*0.12+0.22);o.connect(g);g.connect(c.destination);o.start(x+i*0.12);o.stop(x+i*0.12+0.25);});}catch(e){}}
+function _pc(){_pt([523.25,659.25,783.99],'sine');}
+function _pw(){_pt([300,190],'sawtooth');}
+function _psk(){_pt([659.25,783.99,987.77,1318.51],'triangle');}
+
+function _smq(){
+  const v=document.getElementById('studentName').value.trim();
+  if(!v){document.getElementById('studentName').style.borderColor='var(--red)';return;}
+  _n=v;_mode='n';_qq=[..._Q];_cq=0;_sc=0;_ua=[];_st=0;_ms=0;_pts=0;
+  _ss('quizScreen');_lq();
+}
+function _lt(){clearInterval(_ti);_qs=Date.now();document.getElementById('qTimer').textContent='0';_ti=setInterval(()=>{document.getElementById('qTimer').textContent=Math.floor((Date.now()-_qs)/1000);},1000);}
+function _stm(){clearInterval(_ti);return Math.round((Date.now()-_qs)/1000);}
+function _ts(){const b=document.getElementById('scratchpadBox');const sh=b.style.display==='none'||!b.style.display;b.style.display=sh?'block':'none';if(sh)_esp();}
+function _esp(){const cv=document.getElementById('scratchCanvas');const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=175;_sCtx=cv.getContext('2d');_sCtx.strokeStyle='#2d3436';_sCtx.lineWidth=3;_sCtx.lineCap='round';_sCtx.lineJoin='round';cv.onpointerdown=e=>{_dr=true;_sCtx.beginPath();_sCtx.moveTo(e.offsetX,e.offsetY);};cv.onpointermove=e=>{if(!_dr)return;_sCtx.lineTo(e.offsetX,e.offsetY);_sCtx.stroke();};cv.onpointerup=()=>{_dr=false;};cv.onpointerleave=()=>{_dr=false;};}
+function _cs(){if(_sCtx)_sCtx.clearRect(0,0,_sCtx.canvas.width,_sCtx.canvas.height);}
+function _rsp(){document.getElementById('scratchpadBox').style.display='none';if(_sCtx)_cs();}
+
+function _lq(){
+  const q=_qq[_cq];
+  document.getElementById('qTotal').textContent=_qq.length;
+  document.getElementById('qNum').textContent=_cq+1;
+  document.getElementById('qNumLabel').textContent='Q'+(_cq+1);
+  document.getElementById('streakLive').textContent=_st;
+  document.getElementById('pointsLive').textContent=_pts;
+  document.getElementById('progressFill').style.width=(_cq/_qq.length*100)+'%';
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qAr').textContent=q.qa||'';
+  const lc=_lcolors[q.lesson]||'#636e72';
+  let bd=`<div class="topic-badge" style="background:${lc}1a;color:${lc}">${q.sec}</div>`;
+  bd+=`<span class="lesson-tag">📚 ${q.lesson} — ${_lnames[q.lesson]}</span>`;
+  if(q.tag)bd+=`<span class="source-tag assess">📋 ${q.tag}</span>`;
+  document.getElementById('badgeRow').innerHTML=bd;
+  document.getElementById('stepsBox').style.display='none';
+  document.getElementById('feedbackBox').style.display='none';
+  document.getElementById('feedbackBox').className='feedback-box';
+  document.getElementById('btnNext').style.display='none';
+  _rsp();
+  const g=document.getElementById('optionsGrid');g.innerHTML='';
+  q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=op;b.onclick=()=>_sa(i);g.appendChild(b);});
+  _lt();
+}
+
+function _sh(){const q=_qq[_cq];const b=document.getElementById('stepsBox');b.innerHTML=`<div class="steps-title">📝 How to solve:</div><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>${q.sa?`<div class="ar" style="margin-top:6px">🇪🇬 ${q.sa}</div>`:''}`;b.style.display='block';}
+
+function _sa(i){
+  const q=_qq[_cq];const el=_stm();
+  const bs=document.querySelectorAll('.option-btn');bs.forEach(b=>b.disabled=true);
+  const ok=i===q.c;
+  bs[i].classList.add(ok?'correct':'wrong');
+  if(!ok)bs[q.c].classList.add('correct');
+  const rec={q:q.q,qa:q.qa||'',ch:q.o[i],co:q.o[q.c],ok:ok,t:el,lesson:q.lesson,sec:q.sec,qo:q};
+  let bm='';
+  if(ok){_sc++;_pts+=10;_st++;if(_st>_ms)_ms=_st;if(_st>0&&_st%5===0){_pts+=20;bm=` 🔥 ${_st} in a row! +20!`;_psk();}else _pc();}
+  else{_st=0;_pw();}
+  if(_mode==='r')_ra2.push(rec);else _ua.push(rec);
+  document.getElementById('streakLive').textContent=_st;
+  document.getElementById('pointsLive').textContent=_pts;
+  const fb=document.getElementById('feedbackBox');
+  fb.className='feedback-box '+(ok?'correct':'wrong');
+  fb.innerHTML=ok?`✅ Correct! 🌟 (${el}s) +10 pts${bm}`:`❌ Correct: <strong>${q.o[q.c]}</strong> (${el}s)<div class="ar">الإجابة الصحيحة: ${q.o[q.c]}</div>`;
+  fb.style.display='block';document.getElementById('btnNext').style.display='block';
+}
+
+function _nq(){_cq++;if(_cq<_qq.length)_lq();else if(_mode==='r')_srr();else _sres();}
+
+function _sres(){
+  _ss('resultScreen');
+  const tot=_Q.length,wr=tot-_sc,pct=_sc/tot;
+  const tt=_ua.reduce((s,a)=>s+(a.t||0),0),avg=_ua.length?Math.round(tt/_ua.length):0;
+  document.getElementById('scoreNum').textContent=_sc;
+  document.getElementById('scoreLabel').textContent='OUT OF '+tot;
+  document.getElementById('statCorrect').textContent=_sc;
+  document.getElementById('statWrong').textContent=wr;
+  document.getElementById('statAvgTime').textContent=avg+'s';
+  document.getElementById('resultName').textContent='👤 '+_n;
+  let em='🏆',ti='Outstanding!',gm='Unit 2 Master! 🎉';
+  if(pct<1&&pct>=0.9){em='🥇';ti='Excellent!';gm='Almost perfect! 🌟';}
+  else if(pct>=0.7){em='😊';ti='Good Job!';gm='Great work! 💪';}
+  else if(pct>=0.5){em='📚';ti='Keep Practicing!';gm='راجع الدروس الضعيفة وحاول تاني! 🔄';}
+  else{em='💡';ti="Don't Give Up!";gm='راجع كل الدروس وحاول تاني! 🌈';}
+  document.getElementById('resultEmoji').textContent=em;
+  document.getElementById('resultTitle').textContent=ti;
+  document.getElementById('gradeMsg').textContent=gm;
+  const st=Math.round(pct*5);
+  document.getElementById('starRow').innerHTML=Array.from({length:5},(_,i)=>`<span class="star-anim" style="animation-delay:${i*0.1}s">${i<st?'⭐':'☆'}</span>`).join('');
+  const bg=[];
+  if(pct>=1)bg.push('🏆 Unit 2 Master');
+  if(_ms>=5)bg.push('🔥 Streak Hero');
+  if(avg<=10&&pct>=0.7)bg.push('⚡ Speed Star');
+  if(pct>=0.9)bg.push('🌟 High Achiever');
+  if(bg.length===0)bg.push('🌟 Assessment Complete');
+  document.getElementById('badgesRow').innerHTML=bg.map(b=>`<div class="badge-chip">${b}</div>`).join('');
+
+  // Lesson breakdown
+  const lStats={};
+  _lessons.forEach(l=>{lStats[l]={c:0,t:0};});
+  _ua.forEach(a=>{if(lStats[a.lesson]){lStats[a.lesson].t++;if(a.ok)lStats[a.lesson].c++;}});
+  let lbHtml='',bestL='',bestAcc=0,worstL='',worstAcc=2;
+  _lessons.forEach(l=>{
+    const s=lStats[l];if(s.t===0)return;
+    const acc=s.c/s.t,pct2=Math.round(acc*100),col=_lcolors[l];
+    if(acc>bestAcc){bestAcc=acc;bestL=l+' ('+_lnames[l]+')';}
+    if(acc<worstAcc){worstAcc=acc;worstL=l+' ('+_lnames[l]+')';}
+    lbHtml+=`<div class="lb-row"><span style="color:${col};font-weight:800;min-width:55px">${l}</span><div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct2}%;background:${col}"></div></div><span style="color:${col};font-weight:800;min-width:50px">${s.c}/${s.t} (${pct2}%)</span></div>`;
+  });
+  document.getElementById('lessonBreakdown').innerHTML=lbHtml;
+  document.getElementById('repAccuracy').textContent=Math.round(pct*100)+'%';
+  const spd=avg<=5?'⚡ Fast':avg<=10?'👍 Good':'🐢 Steady';
+  document.getElementById('repSpeed').textContent=spd+' ('+avg+'s avg)';
+  document.getElementById('repStrong').textContent=bestL||'—';
+  document.getElementById('repWeak').textContent=worstL||'None! 🎉';
+  document.getElementById('repSuggestion').textContent=worstL===''||worstAcc===1
+    ?'👉 Excellent! You mastered all lessons of Unit 2! Ready for Unit 3! 🎉'
+    :`👉 Review ${worstL} — use the lesson quiz for extra practice!`;
+
+  const wa=_ua.filter(a=>!a.ok);
+  if(wa.length>0){
+    document.getElementById('correctionsCard').style.display='block';
+    document.getElementById('correctionsList').innerHTML=wa.map(a=>`<div class="correction-item"><div class="corr-q">Q: ${a.q.split('\n')[0]}</div><div class="corr-lesson">📚 ${a.lesson} — ${a.sec}</div><div class="corr-your">❌ Your answer: ${a.ch} (${a.t}s)</div><div class="corr-right">✅ Correct: ${a.co}</div></div>`).join('');
+    document.getElementById('btnRetryWrong').classList.remove('disabled');
+    document.getElementById('btnRetryWrong').textContent=`🔁 Retry ${wa.length} Wrong Question${wa.length>1?'s':''}`;
+  }else{
+    document.getElementById('correctionsCard').style.display='none';
+    document.getElementById('btnRetryWrong').classList.add('disabled');
+    document.getElementById('btnRetryWrong').textContent='🎉 No wrong answers!';
+  }
+
+  const msg=encodeURIComponent(
+    `📋 Unit 2 Assessment — Engineer Nadeim\n`+
+    `👤 Student: ${_n}\n`+
+    `🎯 Score: ${_sc}/${tot} (${Math.round(pct*100)}%)\n`+
+    `⭐ Points: ${_pts} | 🔥 Best Streak: ${_ms}\n`+
+    `⏱️ Avg: ${avg}s\n`+
+    `🏅 Badges: ${bg.join(', ')}\n`+
+    `📊 Lesson Results:\n`+
+    _lessons.filter(l=>lStats[l]&&lStats[l].t>0).map(l=>`  ${l} (${_lnames[l]}): ${lStats[l].c}/${lStats[l].t}`).join('\n')+
+    (wa.length>0?`\n\n📝 Wrong:\n`+wa.map(a=>`• [${a.lesson}] ${a.q.split('\n')[0].substring(0,35)} → ✅ ${a.co}`).join('\n'):`\n\n🌟 All correct!`)
+  );
+  document.getElementById('waLink').href=`https://wa.me/201061782782?text=${msg}`;
+}
+
+function _rw(){const wq=_ua.filter(a=>!a.ok).map(a=>a.qo);if(wq.length===0)return;_mode='r';_qq=wq;_cq=0;_ra2=[];_st=0;_ss('quizScreen');_lq();}
+function _ra(){if(_lsw.length===0)return;_mode='r';_qq=_lsw;_cq=0;_ra2=[];_st=0;_ss('quizScreen');_lq();}
+function _srr(){const fx=_ra2.filter(a=>a.ok).length;const sw=_ra2.filter(a=>!a.ok);_lsw=sw.map(a=>a.qo);document.getElementById('retryName').textContent='👤 '+_n;document.getElementById('retryScoreNum').textContent=fx;document.getElementById('retryScoreLabel').textContent='OUT OF '+_ra2.length+' FIXED';if(sw.length===0){document.getElementById('retryEmoji').textContent='🎉';document.getElementById('retryMsg').textContent=`You fixed all ${fx}! 🌟`;document.getElementById('btnRetryAgain').style.display='none';}else{document.getElementById('retryEmoji').textContent='💪';document.getElementById('retryMsg').textContent=`Fixed ${fx}/${_ra2.length}. ${sw.length} still need practice!`;document.getElementById('btnRetryAgain').style.display='block';}_ss('retryResultScreen');}
+function _rq(){document.getElementById('studentName').value=_n;_ss('nameScreen');}
+window._smq=_smq;window._sh=_sh;window._ts=_ts;window._cs=_cs;window._nq=_nq;window._rw=_rw;window._ra=_ra;window._rq=_rq;window._ss=_ss;
+document.addEventListener('contextmenu',e=>{e.preventDefault();return false;});
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&['u','s','i','j','p'].includes(e.key.toLowerCase()))||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();return false;}});
+})();
+</script>
+</body>
+</html>
